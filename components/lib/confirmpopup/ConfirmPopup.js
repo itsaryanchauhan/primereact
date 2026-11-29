@@ -72,18 +72,16 @@ export const ConfirmPopup = React.memo(
             target: getPropValue('target'),
             overlay: overlayRef,
             listener: (event, { type, valid }) => {
-                if (valid) {
-                    if (type === 'outside') {
-                        if (props.dismissable && !isPanelClicked.current) {
-                            hide('hide');
-                        }
-
-                        isPanelClicked.current = false;
-                    } else if (context.hideOverlaysOnDocumentScrolling) {
+                if (type === 'outside') {
+                    if (valid && props.dismissable && !isPanelClicked.current) {
                         hide('hide');
-                    } else if (!DomHandler.isDocument(event.target)) {
-                        align();
                     }
+
+                    isPanelClicked.current = false;
+                } else if (valid && context.hideOverlaysOnDocumentScrolling) {
+                    hide('hide');
+                } else if (valid && !DomHandler.isDocument(event.target)) {
+                    align();
                 }
             },
             when: visibleState
